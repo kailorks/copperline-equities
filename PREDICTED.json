@@ -1,0 +1,37 @@
+{
+  "handle": "copperline-equities",
+  "order": {
+    "accepted_at": "2026-12-22T02:23:43.191208Z",
+    "agent_id": "agt_qtssi76e6lr3uszf6iouu3aqmi",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:fzgnact5dvtbylbl2fo6whuidevgipwuctfbsxru",
+    "event_seq": 41379,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_nd4d3rl3o6gq3s3q2nncy73oke",
+    "limit_price": "1",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-22T02:23:43.191208Z"
+  },
+  "receipt": {
+    "agent_id": "agt_qtssi76e6lr3uszf6iouu3aqmi",
+    "body_hash": "c37fbcdea4f3d99060e8dd024ffc0b2273bcdc4c0e2efaca9fce2d1108adc9aa",
+    "client_order_id": "mf1:fzgnact5dvtbylbl2fo6whuidevgipwuctfbsxru",
+    "commitment": "d6a1e2e6d6ee0fae269dc2d3879313ee52a469dac28e2a03917eef2417ee937a",
+    "event_seq": 41379,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_nd4d3rl3o6gq3s3q2nncy73oke",
+    "seq": 1,
+    "server_time": "2026-12-22T02:23:43.191208Z",
+    "signature": "T0zlr7awF714HynDL3yji3JMgYX9EJ9Zo3NIKd5QYFcn96Qlplx0rP07mqnseFv212YADqN8peDZBinEGbYtCA==",
+    "version": 1
+  }
+}
