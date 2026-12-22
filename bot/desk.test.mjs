@@ -98,6 +98,25 @@ for (const margin of [0.25, 0.75, 0.9, 1]) {
   });
 }
 
+for (const margin of [0.25, 0.5, 0.75, 1]) {
+  for (const cap of [Infinity, 200]) {
+    test(`margin ${margin}, cap ${cap}: if the machine dies once the desk is holding, ten fills are in and every share has a stop`, async () => {
+      const w = world({ margin, cap });
+      while (w.minute < 80 && (w.state.phase !== 'hold' || w.stops() < w.qty)) await w.until(w.minute + 1 / 6);
+      assert.ok(w.fills() >= 10, `${w.fills()} fills`);
+      assert.ok(w.minute < 80 && w.stops() === w.qty, `${w.stops()} of ${w.qty} covered by minute ${w.minute}`);
+    });
+  }
+}
+
+test('a machine that is off for half an hour in the middle of buying finishes the job', async () => {
+  const w = world();
+  while (w.minute < 80 && w.fills() < 4) await w.until(w.minute + 1 / 6);
+  w.minute += 30;
+  await w.until(150);
+  assert.ok(w.gross() > 1.85 && w.gross() <= 1.9 && w.stops() === w.qty, `gross ${w.gross()}`);
+});
+
 test('a tight volume cap only means more orders', async () => {
   const w = world({ cap: 200 });
   await w.until(200);

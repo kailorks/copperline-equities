@@ -3,7 +3,7 @@
 import { PLAN, safeGross, side, verdict } from './strategy.mjs';
 import { Refused } from './venue.mjs';
 
-export const SLICES = 10; // the entry goes out in tenths, the exit in eighths
+export const SLICES = 14; // orders in the entry: the race wants ten fills, and this machine may be off by the time of the exit
 const GUESS = 0.75; // maintenance margin assumed until the venue shows the real one
 
 export const fresh = () => ({ phase: 'wait', n: 0, best: 0, refusals: 0 });
@@ -72,8 +72,8 @@ export async function pass({ venue, bars, state, save, log, commit8, open, now, 
 
     if (state.phase === 'enter') {
       const margin = shares ? Number(account.maintenance_requirement) / Number(account.long_market_value) : GUESS;
-      const gap = safeGross(margin, plan) * state.opening - shares * cost;
-      const dollars = Math.min(gap, (plan.gross * state.opening) / SLICES, 0.95 * Number(account.buying_power));
+      const goal = safeGross(margin, plan) * state.opening;
+      const dollars = Math.min(goal - shares * cost, goal / SLICES, 0.95 * Number(account.buying_power));
       if (dollars < 0.02 * state.opening || state.refusals > 12 || minute > state.began + 45) {
         return shares ? go('hold', `${shares} ${state.symbol} at ${cost.toFixed(2)}, margin ${margin.toFixed(2)} a dollar`) : go('done', 'the venue took no order');
       }
@@ -86,7 +86,7 @@ export async function pass({ venue, bars, state, save, log, commit8, open, now, 
     // Holding: keep a stop resting at the venue under every share, for when this machine is off.
     const covered = working.filter((o) => o.type === 'stop').reduce((sum, o) => sum + Number(o.qty) - Number(o.filled_qty ?? 0), 0);
     const bare = shares - covered;
-    if (bare >= 1 && working.length < 12) {
+    if (bare >= 1 && working.length < 60) {
       const want = trimmed(bare);
       if (want >= 1) await send({ symbol: state.symbol, side: 'sell', type: 'stop', qty: String(want), stop_price: (Math.floor(cost * (1 - plan.stop) * 100) / 100).toFixed(2) });
     }
